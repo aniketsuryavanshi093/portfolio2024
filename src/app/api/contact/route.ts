@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     console.error("Error:", error);
     let error_response = {
       status: "error",
-      message: error.message || "An error occurred",
+      message: (error as Error)?.message || "An error occurred",
     };
     return new NextResponse(JSON.stringify(error_response), {
       status: 500,

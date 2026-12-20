@@ -1,14 +1,24 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import SideBar from "./Components/Sidebar/SideBar";
-import Particle from "./Components/Particle";
+import "./styles/site.css";
+import Scene from "./Components/Scene/Scene";
+import Navbar from "./Components/Navbar/Navbar";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const space = Space_Grotesk({ subsets: ["latin"], variable: "--font-space", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Aniket Suryavanshi",
-  description: "FullStack developer",
+  title: "Aniket Suryavanshi | Full Stack Developer",
+  description:
+    "Portfolio of Aniket Suryavanshi - Full Stack Developer (Java Spring Boot, React, Generative AI) at IBM.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#06070c",
 };
 
 export default function RootLayout({
@@ -17,7 +27,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <head>
         <link
           rel="stylesheet"
@@ -27,11 +37,26 @@ export default function RootLayout({
           referrerPolicy="no-referrer"
         />
       </head>
-      <body className="bg-mainbg dark">
-        <div className="w-full 	m-auto bg-mainbg relative">
-          <SideBar />
-          <Particle />
-
+      <body className={`site dark ${inter.variable} ${space.variable}`}>
+        <div className="site-root">
+          <div className="ambient" aria-hidden="true">
+            <div className="ambient__blob ambient__blob--a" />
+            <div className="ambient__blob ambient__blob--b" />
+            <div className="ambient__blob ambient__blob--c" />
+            <div className="ambient__grid" />
+            <div className="ambient__noise" />
+          </div>
+          <Scene /><div className="veil" aria-hidden="true" />
+          <div className="loader" aria-hidden="true">
+            <div className="loader__box">
+              <div className="loader__ring" />
+              <div className="loader__text">Compiling portfolio</div>
+              <div className="loader__bar">
+                <i />
+              </div>
+            </div>
+          </div>
+          <Navbar />
           {children}
         </div>
       </body>

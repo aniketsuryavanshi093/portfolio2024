@@ -6,10 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint" 
   },
   "dependencies": {
     "@nextui-org/react": "^2.2.9",
+    "@react-three/drei": "^9.99.0",
+    "@react-three/fiber": "^8.15.19",
     "axios": "^1.6.2",
     "framer-motion": "^10.16.12",
     "google-auth-library": "^9.4.1",
@@ -21,6 +23,7 @@
     "react-particles": "^2.12.2",
     "react-tilt": "^1.0.2",
     "sass": "^1.69.5",
+    "three": "^0.160.1",
     "tsparticles": "^2.12.0",
     "tsparticles-slim": "^2.12.0",
     "typewriter-effect": "^2.21.0"
@@ -29,6 +32,7 @@
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "@types/three": "^0.160.0",
     "autoprefixer": "^10.0.1",
     "eslint": "^8",
     "eslint-config-next": "14.0.3",
