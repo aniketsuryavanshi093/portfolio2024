@@ -169,7 +169,8 @@ export function startEngine(dom: EngineDom) {
       dom.cursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
       dom.cursor.classList.add("on");
 
-      const shouldFlip = cx > vw - 260;
+      const shouldFlip = cx > vw - (vw < 640 ? 170 : 260);
+
       if (shouldFlip !== flipped) {
         flipped = shouldFlip;
         dom.cursor.classList.toggle("flip", flipped);
