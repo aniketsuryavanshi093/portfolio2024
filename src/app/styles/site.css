@@ -1363,7 +1363,7 @@ body.site {
    Hero name emphasis
    ========================================================================== */
 .hero__title .hero__hi {
-  font-size: 0.42em;
+  font-size: clamp(24px, 3vw, 36px);
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--muted);
@@ -1371,13 +1371,10 @@ body.site {
 .hero__title .hero__name {
   display: block;
   margin-top: 0.06em;
-  font-size: clamp(46px, 8.8vw, 112px);
+  font-size: clamp(42px, 6.5vw, 84px);
   line-height: 1;
   letter-spacing: -0.045em;
   padding-bottom: 0.08em;
-}
-@media (max-width: 900px) {
-  .hero__title .hero__name { font-size: clamp(42px, 12.5vw, 76px); }
 }
 
 .project__soon {
